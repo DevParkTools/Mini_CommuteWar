@@ -126,4 +126,4 @@ h2{width:100%;padding:6px 20px;background:linear-gradient(90deg,transparent,#7c3
 #pTitle .btn{background:#fff;color:#1d1630}#pTitle .btn.g{background:#7a1420;color:#fff}
 #pTitle #bPlay,#pTitle #bQuick{background:#ffd21f;color:#1d1630}
 @media (orientation:landscape){#pTitle{align-items:flex-end!important}#pTitle .col{width:46%;max-width:420px!important;margin:0 2% 0 0!important}}
-#kv{position:fixed;left:0;top:0;width:100%;height:100%;display:none;pointer-events:none;box-sizing:border-box;padding-top:env(safe-area-inset-top);z-index:5
+#kv{position:fixed;left:0;top:0;width:100%;height:100%;display:none;pointer-events:none;box-sizing:border-box;padding-top:env(safe-area-inset-top);z-index:5}
