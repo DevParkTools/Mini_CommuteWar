@@ -253,6 +253,14 @@ function buildHelp(){
  for(let i=0;i<it.length;i++)h+='<div>'+ic(it[i][0])+'<p style="margin:0"><b>'+it[i][1]+'</b><span>'+it[i][2]+'</span></p></div>';
  $('helpGrid').innerHTML=h;
 }
+function mkRotate(){
+ const b=document.createElement('button');
+ b.className='btn g';
+ const show=()=>{b.textContent=DPRotate.on?'켜짐':'꺼짐'};
+ b.addEventListener('click',()=>{DPRotate.toggle();show()});
+ show();
+ return b;
+}
 function buildSettings(){
  const box=$('setList');box.innerHTML='';
  const pc=v=>Math.round(v*100)+'%';
@@ -268,6 +276,7 @@ function buildSettings(){
   mkRow('자동 사격 (터치)',mkSeg('af',[[1,'ON'],[0,'OFF']]),'aim'),
   mkRow('진동',mkSeg('vib',[[1,'ON'],[0,'OFF']]),'phone'),
   mkRow('자동 전체화면',mkSeg('fs',[[1,'ON'],[0,'OFF']]),'fs'),
+  ...(DPRotate.can?[mkRow('화면 회전',mkRotate(),'reload')]:[]),
   mkRow('FPS',mkSeg('fps',[[1,'ON'],[0,'OFF']]),'gauge')
  );
 }

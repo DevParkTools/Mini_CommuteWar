@@ -119,6 +119,8 @@ function bindInput(){
  $('bStart').addEventListener('click',()=>goGame(()=>startGame()));
  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.btn,.seg button,.slot,.card'))sfx('tick')});
  $('bFs').addEventListener('pointerdown',e=>{e.stopPropagation();toggleFs()});
+ $('bRot').style.display=DPRotate.can?'':'none';
+ $('bRot').addEventListener('click',()=>DPRotate.toggle());
  $('bFsT').addEventListener('click',()=>toggleFs());
  $('bTutSkip').addEventListener('pointerdown',e=>{e.stopPropagation();tutS=-1;meta.tut=1;saveMeta();tutShow()});
  $('bQuick').addEventListener('click',()=>{const i=+localStorage.getItem('bcrypt_last');initAudio();loadSlot(i);goGame(()=>startGame())});
