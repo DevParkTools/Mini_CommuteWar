@@ -37,10 +37,7 @@ function renderBg(r){
  for(let ty=0;ty<RH;ty++)for(let tx=0;tx<RW;tx++){
   if(gr[ty*RW+tx]===1)continue;
   const x=tx*T,y=ty*T;
-  if(sol(tx,ty-1)){const lg=g.createLinearGradient(0,y,0,y+9);lg.addColorStop(0,'rgba(0,0,0,.5)');lg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=lg;g.fillRect(x,y,T,9)}
-  if(sol(tx-1,ty)){const lg=g.createLinearGradient(x,0,x+6,0);lg.addColorStop(0,'rgba(0,0,0,.35)');lg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=lg;g.fillRect(x,y,6,T)}
-  if(sol(tx+1,ty)){const lg=g.createLinearGradient(x+T,0,x+T-6,0);lg.addColorStop(0,'rgba(0,0,0,.35)');lg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=lg;g.fillRect(x+T-6,y,6,T)}
-  if(sol(tx,ty+1)){const lg=g.createLinearGradient(0,y+T,0,y+T-5);lg.addColorStop(0,'rgba(0,0,0,.28)');lg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=lg;g.fillRect(x,y+T-5,T,5)}
+  const m=DPFX.aoMask(sol,tx,ty);if(m){g.drawImage(DPFX.ao(m,24),x,y,T,T);if(m&1)g.drawImage(DPFX.ao(1,24),x,y,T,T)}
  }
  return c;
 }
@@ -192,7 +189,10 @@ function drawGun(id,x,y,a,kick){
  bx.drawImage(c,-3.5-kick,-c.lh/2,c.lw,c.lh);
  bx.restore();
 }
+const roR=new DPFX.Ribbon(14);
 function drawPlayer(){
+ if(P.roll>0&&!P.dead)roR.push(P.x,P.y-3,40);else roR.fade();
+ roR.draw(bx,0,0,12,'#ffe08a',.5);
  const p=P;
  if(p.ivt>0&&p.roll<=0&&((time*18)|0)%2===0&&!p.dead)return;
  const fr=p.moving?((time*10)|0)&3:0;
@@ -431,6 +431,7 @@ function render(){
     bx.globalAlpha=1;
    }else{
     const s=PBS[b.id];
+    DPFX.streak(bx,b.x,b.y,b.vx,b.vy,18,s.lh*.8,'#ffe08a',.6);
     bx.drawImage(s,rp(b.x-s.lw/2),rp(b.y-s.lh/2),s.lw,s.lh);
    }
   }
@@ -438,6 +439,7 @@ function render(){
    const b=ebs[i];
    if(!b.a)continue;
    const s=EBS[b.ci][b.sz];
+   DPFX.streak(bx,b.x,b.y,b.vx,b.vy,11,s.lh*.7,'#ff6a5a',.5);
    bx.drawImage(s,rp(b.x-s.lw/2),rp(b.y-s.lh/2),s.lw,s.lh);
    if(b.k===3&&((time*(8+b.t*6))|0)%2===0)disc(bx,rp(b.x),rp(b.y),2,'#ffffff');
   }
@@ -468,6 +470,7 @@ function render(){
  cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';
  cx.fillStyle='#0c0808';cx.fillRect(0,0,cw,ch);
  cx.drawImage(buf,0,0,VW*sc,VH*sc);
+ if(state!=='title'&&P){if(cfg.shk>0)DPFX.rise(shk,8,16,(P.x-cam.x)/VW,(P.y-cam.y)/VH);DPFX.radial(cx,cv)}
 }
 function txt(s,x,y,sz,col,al,bold){
  cx.font=(bold===false?'':'bold ')+Math.round(sz)+'px '+FONT;

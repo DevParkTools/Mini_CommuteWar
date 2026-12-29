@@ -10,6 +10,7 @@ rows:[
 cfgRange('sound','전체 소리','mas',0,1),
 cfgRange('sound','배경음','bgm',0,1),
 cfgRange('sound','효과음','sfx',0,1),
+DPFX.row,
 cfgRange('screen','화면 흔들림','shk',0,1.5),
 cfgSwitch('screen','번쩍임','fl'),
 cfgSwitch('screen','시작할 때 전체 화면','fs'),
