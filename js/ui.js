@@ -63,8 +63,8 @@ function hud(){
  const g=cx;
  g.globalAlpha=1;
  g.drawImage(VIG,0,0,cw,ch);
- if(cfg.fl&&flashR>0){g.fillStyle='rgba(255,30,60,'+Math.min(0.5,flashR)+')';g.fillRect(0,0,cw,ch)}
- if(cfg.fl&&flashW>0){g.fillStyle='rgba(255,255,255,'+Math.min(0.9,flashW*1.6)+')';g.fillRect(0,0,cw,ch)}
+ if(cfg.fl&&flashR>0){g.fillStyle='rgba(255,30,60,'+Math.min(0.18,flashR)+')';g.fillRect(0,0,cw,ch)}
+ if(cfg.fl&&flashW>0){g.fillStyle='rgba(255,255,255,'+Math.min(0.2,flashW*.5)+')';g.fillRect(0,0,cw,ch)}
  for(let i=0;i<TXN;i++){
   const t=texts[i];
   if(!t.a)continue;

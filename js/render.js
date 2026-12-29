@@ -489,5 +489,5 @@ function updateCam(rdt){
  const k=Math.min(1,rdt*9);
  cam.x+=(tx-cam.x)*k;cam.y+=(ty-cam.y)*k;
  kickx*=Math.pow(0.0005,rdt);kicky*=Math.pow(0.0005,rdt);
- shx=(rnd()*2-1)*shk*0.5*cfg.shk+kickx*cfg.shk;shy=(rnd()*2-1)*shk*0.5*cfg.shk+kicky*cfg.shk;
+ shx=(rnd()*2-1)*shk*0.2*cfg.shk+kickx*cfg.shk;shy=(rnd()*2-1)*shk*0.2*cfg.shk+kicky*cfg.shk;
 }
