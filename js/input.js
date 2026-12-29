@@ -50,7 +50,7 @@ function bindInput(){
   if(e.repeat)return;
   initAudio();
   if(k==='escape'||k==='p'){
-   if(curPanel==='pSet'||curPanel==='pHelp'){setPanel(curPanel==='pSet'?setBack:'pTitle');return}
+   if(curPanel==='pHelp'){setPanel('pTitle');return}
    if(state==='play')pauseGame();else if(state==='pause')resumeGame();return
   }
   if(state!=='play')return;
@@ -127,14 +127,12 @@ function bindInput(){
  $('bShareO').addEventListener('click',()=>makeCard());
  $('bShareW').addEventListener('click',()=>makeCard());
  $('bPlay').addEventListener('click',()=>{initAudio();sfx('buy');buildSlots();setPanel('pSlots')});
- $('bSettings').addEventListener('click',()=>{initAudio();openSettings('pTitle')});
+ $('bSettings').addEventListener('click',()=>{initAudio();DPSettings.open()});
  $('bHelp').addEventListener('click',()=>{initAudio();setPanel('pHelp')});
  $('bHelpBack').addEventListener('click',()=>setPanel('pTitle'));
  $('bSlotBack').addEventListener('click',()=>setPanel('pTitle'));
  $('bSetupBack').addEventListener('click',()=>{buildSlots();setPanel('pSlots')});
- $('bSetBack').addEventListener('click',()=>setPanel(setBack));
- $('bPSet').addEventListener('click',()=>openSettings('pPause'));
- $('bReload').addEventListener('click',()=>location.reload());
+ $('bPSet').addEventListener('click',()=>DPSettings.open());
  $('bDiff').addEventListener('click',()=>cycleDiff());
  $('bMut').addEventListener('click',()=>cycleMut());
  $('bDaily').addEventListener('click',()=>toggleDaily());

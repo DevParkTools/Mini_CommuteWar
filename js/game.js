@@ -849,7 +849,7 @@ function applyCfg(){
 }
 function tutShow(){
  const el=$('tut');
- if(tutS<0||state!=='play'||curPanel!==null){el.style.display='none';return}
+ if(tutS<0||state!=='play'||curPanel!==null||boss){el.style.display='none';return}
  el.style.display='flex';
  el.querySelector('.ti').innerHTML=ic(TUT[tutS][0]);
  $('tutTx').textContent=TUT[tutS][1]();
@@ -861,6 +861,7 @@ function tutNext(){
 }
 function tutTick(dt){
  if(tutS<0)return;
+ if(!!boss!==tutB){tutB=!!boss;tutShow()}
  if(tutS===0){if(Math.hypot(P.x-tutX,P.y-tutY)>40)tutNext()}
  else if(tutS===1){if(inp.fire)tutT+=dt;if(tutT>0.5)tutNext()}
  else if(tutS===2){if(P.roll>0)tutNext()}
@@ -947,7 +948,7 @@ function init(){
  buildSprites();
  buildCards();
  migrateOld();meta=freshMeta();
- buildSettings();buildHelp();applyCfg();
+ buildHelp();applyCfg();
  bindInput();
  cv.classList.add('nc');
  setPanel('pTitle');

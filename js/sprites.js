@@ -135,34 +135,6 @@ function mkVoid(){
  voidPat=bx.createPattern(c,'repeat');
  voidPat.setTransform(new DOMMatrix().scale(1/HS));
 }
-function mkRow(label,node,icn){
- const r=document.createElement('div');r.className='srow';
- const l=document.createElement('span');l.innerHTML=(icn?ic(icn):'')+label;
- r.append(l,node);return r;
-}
-function mkRange(key,min,max,step,fmt){
- const w=document.createElement('div');w.className='rg';
- const i=document.createElement('input');i.type='range';i.min=min;i.max=max;i.step=step;i.value=cfg[key];
- const v=document.createElement('b');v.textContent=fmt(cfg[key]);
- i.addEventListener('input',()=>{cfg[key]=+i.value;v.textContent=fmt(cfg[key]);applyCfg();saveCfg()});
- i.addEventListener('change',()=>{initAudio();sfx('tick')});
- w.append(i,v);return w;
-}
-function mkSeg(key,opts){
- const w=document.createElement('div');w.className='seg';
- for(let j=0;j<opts.length;j++){
-  const b=document.createElement('button');b.textContent=opts[j][1];
-  if(cfg[key]===opts[j][0])b.className='on';
-  b.addEventListener('click',()=>{
-   cfg[key]=opts[j][0];
-   for(let k=0;k<w.children.length;k++)w.children[k].classList.toggle('on',k===j);
-   applyCfg();saveCfg();initAudio();sfx('tick');
-   if(key==='q'){$('qNote').style.display='block';$('bReload').style.display=state==='title'?'':'none'}
-  });
-  w.appendChild(b);
- }
- return w;
-}
 function startGame(){
  initAudio();
  stats.kills=0;stats.rooms=0;stats.coins=0;stats.score=0;stats.just=0;freeze=0;

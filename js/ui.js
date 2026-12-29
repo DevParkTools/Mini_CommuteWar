@@ -38,12 +38,12 @@ function hudExtra(pad,y3,y4){
   if(rdy)txt(tc.on?'[액티브]':'[V]',pad+(a.c*7+2)*U,ya+9.5*U,8*U,'#ffe27a','left');
  }
  if(P.combo>=2){
-  const cy=40*dpr+31*U,k=Math.max(0,P.comboT/3.2);
+  const cy=50*dpr+31*U,k=Math.max(0,P.comboT/3.2);
   txt('COMBO x'+P.combo,cw/2,cy,(10+Math.min(7,P.combo*0.25))*U,P.combo>=10?'#ffd24a':'#ffffff','center');
   g.fillStyle='rgba(0,0,0,.5)';g.fillRect(cw/2-30*U,cy+9*U,60*U,3*U);
   g.fillStyle='#ffd24a';g.fillRect(cw/2-30*U,cy+9*U,60*U*k,3*U);
  }
- txt('SCORE '+stats.score,cw/2,40*dpr+17*U,8*U,'#fad5da','center');
+ txt('SCORE '+stats.score,cw/2,50*dpr+17*U,8*U,'#fad5da','center');
  if(freeze>0){
   g.fillStyle='rgba(110,170,255,'+Math.min(0.16,freeze*0.2)+')';g.fillRect(0,0,cw,ch);
   txt('시간 정지 '+freeze.toFixed(1),cw/2,ch*0.3,10*U,'#bfe0ff','center');
@@ -107,7 +107,7 @@ function hud(){
   g.fillStyle='#ffd24a';g.fillRect(sp[0]-bw/2,sp[1]-24*sc*0.5,bw*k,3*sc*0.5+1);
  }
  const th=THEMES[floorN];
- plateTxt((floorN+1)+'F · '+th.n,cw/2,40*dpr+6*U,8.5*U,'#fad5da');
+ plateTxt((floorN+1)+'F · '+th.n,cw/2,50*dpr+6*U,8.5*U,'#fad5da');
  const cs=7*U,mxp=cw-pad-5*cs;
  g.fillStyle='rgba(19,7,9,.5)';rrect(g,mxp-5*U,pad-5*U,5*cs+7*U,5*cs+7*U,5*U);g.fill();
  for(let i=0;i<FL.rooms.length;i++){
@@ -125,7 +125,7 @@ function hud(){
   if(cur){g.fillStyle='#ffffff';g.fillRect(x+cs*0.2,y+cs*0.2,cs*0.4,cs*0.4)}
  }
  if(boss&&!boss.dead&&boss.sp<=0){
-  const bw=Math.min(cw*0.62,320*U),bxx=cw/2-bw/2,byy=40*dpr+22*U,bh=9*U;
+  const bw=Math.min(cw*0.62,320*U),bxx=cw/2-bw/2,byy=50*dpr+22*U,bh=9*U;
   g.fillStyle='rgba(0,0,0,.75)';rrect(g,bxx-4*U,byy-4*U,bw+8*U,bh+8*U,4*U);g.fill();
   g.fillStyle='#3a1418';g.fillRect(bxx,byy,bw,bh);
   const k=Math.max(0,boss.hp/boss.mhp),gr=g.createLinearGradient(0,byy,0,byy+bh);
@@ -236,7 +236,7 @@ function drawTitleBg(){
  g.drawImage(VIG,0,0,cw,ch);
 }
 function setPanel(id){
- const ids=['pTitle','pSlots','pSetup','pSet','pHelp','pPause','pOver','pWin','pMeta'];
+ const ids=['pTitle','pSlots','pSetup','pHelp','pPause','pOver','pWin','pMeta'];
  curPanel=id;
  for(let i=0;i<ids.length;i++)$(ids[i]).style.display=ids[i]===id?'flex':'none';
  $('top').style.display=(id===null&&(state==='play')||id==='pPause')?'flex':'none';
@@ -252,39 +252,6 @@ function buildHelp(){
  let h='';
  for(let i=0;i<it.length;i++)h+='<div>'+ic(it[i][0])+'<p style="margin:0"><b>'+it[i][1]+'</b><span>'+it[i][2]+'</span></p></div>';
  $('helpGrid').innerHTML=h;
-}
-function mkRotate(){
- const b=document.createElement('button');
- b.className='btn g';
- const show=()=>{b.textContent=DPRotate.on?'켜짐':'꺼짐'};
- b.addEventListener('click',()=>{DPRotate.toggle();show()});
- show();
- return b;
-}
-function buildSettings(){
- const box=$('setList');box.innerHTML='';
- const pc=v=>Math.round(v*100)+'%';
- box.append(
-  mkRow('마스터',mkRange('mas',0,1,0.05,pc),'vol'),
-  mkRow('배경음',mkRange('bgm',0,1,0.05,pc),'music'),
-  mkRow('효과음',mkRange('sfx',0,1,0.05,pc),'bolt'),
-  mkRow('해상도',mkSeg('q',[[0,'자동'],[2,'보통'],[3,'높음'],[4,'최고']]),'monitor'),
-  mkRow('화면 흔들림',mkRange('shk',0,1.5,0.1,pc),'wave'),
-  mkRow('번쩍임',mkSeg('fl',[[1,'ON'],[0,'OFF']]),'star'),
-  mkRow('터치 UI',mkSeg('tch',[[0,'자동'],[1,'항상'],[2,'숨김']]),'aim'),
-  mkRow('버튼 크기',mkRange('tsz',0.7,1.5,0.05,pc),'size'),
-  mkRow('자동 사격 (터치)',mkSeg('af',[[1,'ON'],[0,'OFF']]),'aim'),
-  mkRow('진동',mkSeg('vib',[[1,'ON'],[0,'OFF']]),'phone'),
-  mkRow('자동 전체화면',mkSeg('fs',[[1,'ON'],[0,'OFF']]),'fs'),
-  ...(DPRotate.can?[mkRow('화면 회전',mkRotate(),'reload')]:[]),
-  mkRow('FPS',mkSeg('fps',[[1,'ON'],[0,'OFF']]),'gauge')
- );
-}
-function openSettings(back){
- setBack=back;
- $('qNote').style.display='none';
- $('bReload').style.display='none';
- setPanel('pSet');
 }
 function makeCard(){
  const r=lastRes;

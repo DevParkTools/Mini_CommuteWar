@@ -2,8 +2,9 @@
 const T=16,RW=24,RH=16,W=RW*T,H=RH*T,VMIN=216,PI2=Math.PI*2;
 const COARSE=matchMedia('(pointer:coarse)').matches||(navigator.maxTouchPoints>0&&!matchMedia('(any-pointer:fine)').matches);
 const cfg=Object.assign({mas:0.85,bgm:1,sfx:1,shk:1,fl:1,q:0,tch:0,tsz:1,fps:0,vib:1,fs:1,af:1},(()=>{try{return JSON.parse(localStorage.getItem('bcrypt_cfg'))||{}}catch(err){return {}}})());
-const HS=cfg.q>0?cfg.q:((navigator.deviceMemory&&navigator.deviceMemory<=2)?2:(COARSE?3:4));
-const rp=v=>Math.round(v*HS)/HS;
+const HS=navigator.deviceMemory&&navigator.deviceMemory<=2?2:COARSE?3:4;
+let RB=HS;
+const rp=v=>Math.round(v*RB)/RB;
 const $=id=>document.getElementById(id);
 const ic=n=>'<svg class="i"><use href="#i-'+n+'"/></svg>';
 const cv=$('c'),cx=cv.getContext('2d');
@@ -53,8 +54,8 @@ for(let i=0;i<24;i++)FLY.push({a:0,img:null,x:0,y:0,vx:0,vy:0,r:0,vr:0,t:0});
 let dustT=0;
 const cmpY=(a,b)=>a.y-b.y;
 let voidPat=null;
-let curPanel='pTitle',setBack='pTitle',touchSeen=false,fpsV=0,fpsN=0,fpsT=0;
-let tutS=-1,tutT=0,tutX=0,tutY=0;
+let curPanel='pTitle',touchSeen=false,fpsV=0,fpsN=0,fpsT=0;
+let tutS=-1,tutB=false,tutT=0,tutX=0,tutY=0;
 const TUT=[
  ['move',()=>tc.on?'왼쪽 스틱으로 이동':'WASD로 이동'],
  ['aim',()=>tc.on?'오른쪽 스틱으로 조준 (안 쓰면 자동)':'마우스로 조준 · 클릭 사격'],

@@ -1,11 +1,12 @@
 'use strict';
 function resize(){
- dpr=Math.min(window.devicePixelRatio||1,HS>=4?3:2);
+ dpr=DPQuality.ratio;
  cw=cv.width=Math.max(2,Math.floor(innerWidth*dpr));
  ch=cv.height=Math.max(2,Math.floor(innerHeight*dpr));
  sc=cw>=ch?ch/VMIN:cw/280;
  VW=Math.ceil(cw/sc);VH=Math.ceil(ch/sc);
- buf.width=VW*HS;buf.height=VH*HS;
+ RB=Math.min(HS,Math.max(1.5,Math.ceil(sc*4)/4));
+ buf.width=Math.round(VW*RB);buf.height=Math.round(VH*RB);
  bx.imageSmoothingEnabled=true;bx.imageSmoothingQuality='high';cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';
  U=Math.min(cw,ch)/380;
 }
@@ -396,11 +397,11 @@ function render(){
  bx.setTransform(1,0,0,1,0,0);
  bx.globalAlpha=1;bx.globalCompositeOperation='source-over';
  if(!voidPat)mkVoid();
- bx.setTransform(HS,0,0,HS,-((cam.x*0.5)%32)*HS,-((cam.y*0.5)%32)*HS);
+ bx.setTransform(RB,0,0,RB,-((cam.x*0.5)%32)*RB,-((cam.y*0.5)%32)*RB);
  bx.fillStyle=voidPat;bx.fillRect(0,0,VW+34,VH+34);
  if(state!=='title'&&room&&P){
   const ox=rp(-cam.x+shx),oy=rp(-cam.y+shy);
-  bx.setTransform(HS,0,0,HS,ox*HS,oy*HS);
+  bx.setTransform(RB,0,0,RB,ox*RB,oy*RB);
   bx.drawImage(room.bg,0,0,W,H);
   drawDoors();
   drawTorches();
